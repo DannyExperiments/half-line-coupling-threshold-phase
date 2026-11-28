@@ -1,0 +1,5 @@
+Verified three reported phase errors at beta = -2.5
+Verified three reported phase errors at beta = -3
+Verified three reported phase errors at beta = -4
+Verified three reported phase errors at beta = -5
+Verified three reported phase errors at beta = -7

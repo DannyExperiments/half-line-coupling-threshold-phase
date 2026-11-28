@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this research record when referring to the result."
+title: "The two-term half-line coupling-threshold law"
+authors:
+  - name: "DannyExperiments"
+version: "1.0.0"
+doi: "10.5281/zenodo.24636595"
+keywords:
+  - Schrödinger operators
+  - coupling thresholds
+  - Weyl asymptotics
+  - Bessel functions
+  - Prüfer phase
+repository-code: "https://github.com/DannyExperiments/half-line-coupling-threshold-phase"
+date-released: 2026-11-29

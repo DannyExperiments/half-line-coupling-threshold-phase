@@ -1,0 +1,58 @@
+# Q3090: The two-term threshold law, with the absolute index
+
+## Exact question
+
+August Bjerg, *Periodic Phenomena in the Theory of Large Atoms*, University of Copenhagen, 2024, [official thesis PDF, printed p. 109, Conjecture 5.5 and (5.4)](https://www.math.ku.dk/bibliotek/arkivet/phd-theses/phd24ab.pdf). Opening words: “Suppose that V satisfies the Assumptions 2.1 in Chapter 2.” These are printed pp. 25–26 in the thesis (Assumptions 2.1).
+
+In one variable the assumptions are: V>0 is C² on (0,∞), V(x)∼C₀x^α near zero with α>−2 and V(x)∼C∞x^β near infinity with β<−2, both constants positive, and x|V′(x)|+x²|V″(x)| is O(x^α) and O(x^β) at the respective ends. Put κ_n=inf{κ>0 : the Dirichlet/Friedrichs realization of −d²/dx²−κV has at least n strictly negative eigenvalues}. For S=∫₀∞√V dx, we prove
+
+    √κ_n S/π = n + 1/(4+2α) − 1/(4+2β) − 1/2 + o(1).
+
+This is a full-index statement, not just a congruence modulo 1.
+
+## 1. Positive thresholds and their indexing
+
+One has ∫₀∞ xV(x) dx<∞. On real L²(0,∞), let Jf(x)=√V(x)∫₀ˣ f(s)ds. Its kernel has square integral ∫ xV, so J is Hilbert–Schmidt, injective, and of infinite rank. Under u(x)=∫₀ˣ f(s)ds the zero-energy form is ⟨f,(I−κJ*J)f⟩. On the usual H₀¹ form domain this is the Friedrichs form: the potential term is infinitesimally form bounded by splitting at a small x, using |u(x)|²≤x||u′||² on the initial interval and bounded V on the remainder. The derivatives of C_c^∞(0,∞) are dense in L²: approximate first by a smooth compactly supported f, then subtract a far-away, suitably spread smooth bump of integral ∫f and arbitrarily small L² norm before taking the antiderivative. Consequently the maximal dimension of a negative subspace on the operator's form domain equals the number of eigenvalues of J*J strictly above 1/κ. One inequality follows by restriction; the other by simultaneous dense approximation of a basis of the finite-dimensional strictly negative space. The variational principle therefore identifies the thresholds as the increasing reciprocals of the positive eigenvalues of J*J, with multiplicity.
+
+The equation (I−κJ*J)f=0 is exactly the weak equation u″+κVu=0 for such energy functions u(0)=0, u′∈L². Testing first against C_c^∞ and extending by the derivative density and bounded J establishes both directions. Besides standard local ODE regularity, the end conditions can be seen explicitly. The left solution u_L satisfies
+
+    u_L(x)=x − κ ∫₀ˣ (x−s)V(s)u_L(s) ds.
+
+It is uniquely normalized by u_L(x)/x→1 and u_L′(x)→1. For existence, divide the integral by x, use a Volterra kernel bounded by κ sV(s) for the normalized unknown u_L(s)/s, and sum successive iterations using the simplex bound for the iterated integrals. Differentiation in x gives u_L′. The series is locally analytic in κ with all its κ derivatives, and local ODE continuation gives the solution on (0,∞). A second solution near zero is u_L(x)∫ₓˣ⁰ u_L(s)^−2 ds, tending to 1, hence excluded by u(0)=0.
+
+For the right end use inversion: the potential Ṽ(y)=y^−4 V(1/y) has exponent α̃=−4−β>−2 at zero and the same type of derivative bounds, and u_R(x)=x ũ_L(1/x) solves the original equation and tends to 1. Its derivative is O(x^(β+1)), square integrable at infinity. A second solution u_R(x)∫ₓ⁰ˣ u_R(s)^−2 ds grows like x and cannot have square-integrable derivative, since any energy function grows at most ||u′||₂√x. Thus reciprocals of positive eigenvalues are precisely couplings at which u_L and u_R are proportional and are simple. The endpoint estimates and their κ derivatives, locally uniform in κ, follow from the integral series: near zero u_L=x+O(x^(α+3)), u′_L=1+O(x^(α+2)), with the same orders for the κ derivatives of the remainders. Inversion gives u_R=1+O(x^(β+2)), u_R′=O(x^(β+1)), and the analogous derivative estimates.
+
+At a fixed interior x_* define physical angles as the continuous arguments of (u_L′,u_L) inward from x=0, and (−u_R′,u_R) inward from x=∞, where pairs are horizontal then vertical coordinate. Their starting angles are 0 and π/2, respectively. At κ=0 their sum at x_* is arctan(x_*)+π/2 in (0,π). Their κ derivatives at x_* are strictly positive: with a dot for ∂κ, the Wronskian u′·u̇−u·u̇′ has spatial derivative V u². It tends to zero at the relevant endpoint by the estimates above. Thus the angle derivatives are the integrals of Vu_L² over (0,x_*) and Vu_R² over (x_*,∞), respectively, divided by the corresponding positive u′²+u². The integrals are finite under the stated powers. The angles depend continuously on κ, with lifts fixed by the endpoint. Their sum is a multiple of π exactly when the two solutions match, including when both vanish at x_*. There are infinitely many thresholds (the compact operator has infinite rank), so continuity and strict increase show that the nth one has physical angle sum nπ.
+
+## 2. Action coordinate and the anchored endpoint phase
+
+Write k=√κ>0, t(x)=∫₀ˣ √V(s)ds, and v(t)=V(x)^(1/4)u(x). Then
+
+    v_tt+(k²−Q(t))v=0,
+    Q(t(x))=V″/(4V²)−5(V′)²/(16V³).
+
+Near zero, t(x) is asymptotic to √C₀ x^p/p, with p=(α+2)/2>0, by the power comparison in the integral. The derivatives bound Q by O(t^−2), and similarly at infinity by O((S−t)^−2). This does not assume that t²Q(t) converges. Use inward coordinates t on the left and S−t on the right. For a nonzero real solution, take the continuous inward angle Θ of (v_inward′/k,v). If the solution is the normalized endpoint branch, take the lift with angle in (0,π) before its first zero. Zeros are simple and at each zero the angle crosses the corresponding multiple of π upwards (its inward derivative there equals k). Thus at x_* each transformed angle has the same strip (mπ,(m+1)π), or the same exact multiple at a zero, as its physical angle: v is a positive multiple of u and has the same ordered zeros. At a match the transformed angle sum is also a multiple of π, since the changed variables are common and the right derivative is reversed. If neither solution vanishes at x_*, the common strips force both sums to be the same multiple of π, and the same holds at a zero by exact agreement. In particular Θ_L+Θ_R=nπ at κ_n.
+
+We prove the left asymptotic
+    Θ_L(t_*;k)=k t_* − πν/2 + π/4 + o(1),    ν=1/(α+2).
+Let a=(k√C₀)^(-1/p), s=x/a, W_k(s)=k²a² V(as), U_k(s)=u_L(as)/a. On each bounded s-interval (0,b], W_k(s)/s^α→1 uniformly, and W_k′→(s^α)′ on compact subintervals away from zero. For the derivative assertion the scaled second derivatives are uniformly bounded on every such compact, so the locally uniform function convergence implies locally uniform derivative convergence by difference quotients with uniform Taylor error. Also ∫₀ᵇ s|W_k−s^α|ds→0.
+
+The same normalized Volterra equation for U_k(s)/s yields uniform convergence of U_k(s)/s to that of the normalized power-model solution U(s), by the weighted integral difference bound and Grönwall (or the convergent Volterra series). Its differentiated equation gives locally uniform U_k′→U′, even up to zero on bounded intervals. Near s=0 these normalized solutions are uniformly positive for all large k, since the Volterra series bounds |U_k(s)/s−1| by exp(∫₀ˢ rW_k(r)dr)−1, which is uniformly small for sufficiently small s.
+
+The scaled action variable z=k t(as)=∫₀ˢ√W_k(r)dr converges uniformly on [0,b] to s^p/p, by dominated convergence, and smoothly to first order away from zero. For each fixed R>0 choose b with b^p/p>R. The endpoint vector defining the angle at z=R is, up to a positive constant, the pair consisting of the z derivative and value of W_k^(1/4)U_k. By the just-proved convergences and monotone inversion, these vectors converge uniformly on compact z-intervals away from zero to the corresponding model vectors. The lifts converge as well: start at a sufficiently small fixed z>0 where both solutions are positive throughout the preceding interval, so the angle is in (0,π), and continue on the compact interval, where the model vector never vanishes.
+
+The normalized power solution is a positive multiple of √s J_ν(s^p/p) (direct substitution, normalized by the small-argument expansion), hence the model transformed solution is a positive multiple of √z J_ν(z). Let Θ_B be its lifted inward angle. It has Θ_B(j_(ν,m))=mπ at its mth positive zero. The [Bessel zero asymptotic, DLMF 10.21.19](https://dlmf.nist.gov/10.21.E19), j_(ν,m)=π(m+ν/2−1/4)+o(1), together with Θ_B′(z)=1−(ν²−1/4)sin²Θ_B/z², gives Θ_B(R)=R−πν/2+π/4+o(1) as R→∞. The derivative bound shows that Θ_B(R)−R has a limit, and the anchored zeros determine that limit without an integer ambiguity.
+
+Finally, away from the endpoint Θ_L′(t)=k−(Q(t)/k)sin²Θ_L(t). Thus the deviation from free propagation between R/k and t_* has absolute value at most k^−1∫_(R/k)^(t_*)|Q|dt≤C/R+O(k^−1). For fixed R let k→∞ using the scaled endpoint comparison; then let R→∞. This proves the left phase asymptotic. Inversion gives the right phase by the very same argument for Ṽ: ṽ=Ṽ^(1/4)ũ_L=v for the right solution at inverted points, and the transformed action is exactly S−t. Therefore at x_* its contribution is k(S−t_*)−πν_R/2+π/4+o(1), with ν_R=1/(α̃+2)=−1/(β+2).
+
+At the nth threshold the sum is nπ. Adding the two asymptotics and dividing by π gives the formula, including the absolute index. No scattering length or stronger tail moment is needed.
+
+## 3. Dated source and prior-work audit
+
+Checked November 28, 2026. The [university publication record](https://researchprofiles.ku.dk/en/publications/periodic-phenomena-in-the-theory-of-large-atoms/) identifies the 2024 thesis, and the [official department thesis archive](https://www.math.ku.dk/bibliotek/arkivet/phd-theses/) links the deposited version inspected. The exact claim is equation (5.4), printed p. 109; the assumptions are in the displayed Assumptions 2.1. Targeted searches on the title, author, formula/conjecture number, and coupling-threshold and singular-endpoint phase synonyms located no newer author version or exact later solution.
+
+The thesis itself derives the phase modulo an integer under narrower hypotheses in §5.2, discusses why the scattering-length method does not treat β∈[−3,−2), and anticipates Jost matching and use of the Bessel zero count in Remark 5.8. [Bjerg–Solovej, CMP 2025, Proposition 3.15, Eq. (39), and Theorem 3.19](https://doi.org/10.1007/s00220-025-05418-y) establish the one-sided Bessel/Liouville–Green phase under the same assumptions, up to proportionality. Inversion transfers that result to the right endpoint. The absolute lifts and their identification with the numbered thresholds are needed to obtain the conjectured full-index law. The proof above implements the endpoint matching under the stated derivative bounds and independently resolves the integer indexing by monotone zero-energy angles and a compact-form threshold argument. Related inverse-square asymptotic theory including [Guliyev, published 2023, §4.1](https://doi.org/10.1093/qmath/haad004) uses discrete inverse-square coefficients with an L² regular part, and [Kostenko–Teschl](https://arxiv.org/abs/1008.1526) assumes xq(x) integrable for the perturbation. The present derivative bounds alone give O(t^−2) on the transformed remainder, not either cited integrability assumption. Neither theorem directly gives the asserted all-parameter, full-index conclusion. The result is internally checked; bounded search does not certify priority, and the proof has not been externally peer reviewed.
+
+## 4. An exact model
+
+For V(x)=(1+x)^−4 the action is t=x/(1+x), S=1, and Q=0. The regular left and bounded right branches give Dirichlet conditions at action endpoints 0 and 1, respectively. Thus κ_n=(nπ)^2 exactly. The correction for (α,β)=(0,−4) is zero, in agreement with the theorem.

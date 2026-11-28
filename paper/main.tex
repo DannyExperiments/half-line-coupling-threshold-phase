@@ -1,0 +1,95 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\raggedbottom
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{9}{9}{8}{8}
+\DeclareMathSizes{8}{8}{8}{8}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\title{The two-term half-line coupling-threshold law}
+\author{DannyExperiments}
+\date{29 November 2026}
+\begin{document}
+\begin{abstract}
+For an attractive half-line Schr\"odinger operator with power-law potential at both ends, we determine the second term in the asymptotic sequence of couplings at which negative eigenvalues appear. A compact energy-form operator identifies the thresholds. Two inward Pr\"ufer angles fix their absolute index, and comparison with the normalized Bessel model gives the phase at each endpoint.
+\end{abstract}
+\maketitle
+
+\begin{theorem}
+Let \(V>0\) belong to \(C^2(0,\infty)\), with \(V(x)\sim C_0x^\alpha\) at zero and \(V(x)\sim C_\infty x^\beta\) at infinity, where \(C_0,C_\infty>0\) and \(\alpha>-2>\beta\). Suppose \(x|V'|+x^2|V''|\) is \(O(x^\alpha)\) and \(O(x^\beta)\) at the respective ends. For the Dirichlet Friedrichs realization of \(H_\kappa=-\partial_x^2-\kappa V\), let \(\kappa_n=\inf\{\kappa>0:N_-(H_\kappa)\ge n\}\), counting strictly negative eigenvalues with multiplicity. With \(S=\int_0^\infty\sqrt V\dd x\),
+\[
+ \frac{\sqrt{\kappa_n} S}{\pi}
+ = n+\frac{1}{4+2\alpha}-\frac{1}{4+2\beta}-\frac12+o(1).
+\]
+\end{theorem}
+
+This is Conjecture 5.5, Eq.~(5.4), of Bjerg's thesis \cite{thesis}. The potential assumptions are precisely the radial-profile Assumptions 2.1 there. Bjerg and Solovej \cite[Eq.~(39) and Theorem 3.19]{bs} previously established the one-sided oscillatory profile under the same assumptions, up to proportionality. Bjerg's Remark 5.8 anticipates matching the regular and Jost branches and using the Bessel zero count. The proof below uses the absolute lifts of the two endpoint phases and identifies the threshold index for the entire power-law range.
+
+\section{Thresholds and the physical angles}
+Since \(\int_0^\infty xV(x)\dd x<\infty\), the operator
+\[
+ (Jf)(x)=\sqrt{V(x)}\int_0^x f(s)\dd s
+\]
+on real \(L^2(0,\infty)\) is Hilbert--Schmidt, and it is injective because \(V>0\). In particular \(J^*J\) has infinitely many positive eigenvalues. If \(f=u'\) and \(u(0)=0\), the form at zero energy equals
+\(\langle f,(I-\kappa J^*J)f\rangle\).
+The Friedrichs form domain is \(H^1_0(0,\infty)\). Indeed,
+\[
+ |u(x)|^2\le x\|u'\|_2^2,\qquad
+ \int_0^\delta V|u|^2\dd x\le \|u'\|_2^2\int_0^\delta xV(x)\dd x,
+\]
+and \(V\) is bounded on \([\delta,\infty)\), so the potential term is infinitesimally form bounded.
+
+The derivatives of \(C^\infty_c(0,\infty)\) are dense in \(L^2(0,\infty)\). Approximate by a smooth compactly supported function and subtract a smooth bump of the same integral, with support far to the right and arbitrarily small \(L^2\)-norm by dilation. The resulting function has a compactly supported antiderivative. Thus the negative form index equals the number of eigenvalues of \(J^*J\) strictly greater than \(\kappa^{-1}\). The upper bound follows by restricting the form, and the lower bound follows by simultaneously approximating a basis of the finite-dimensional strictly negative eigenspace in the dense derivative range. By the variational principle the thresholds are the reciprocals of the positive eigenvalues of \(J^*J\) in increasing order, counted with multiplicity.
+
+The zero-energy equation \((I-\kappa J^*J)f=0\) is equivalent to \(u''+\kappa Vu=0\), with \(u(0)=0\) and \(u'\in L^2\), in the weak sense and hence in the classical sense on the interior. Indeed \(u(x)=\int_0^x f\), and testing against compactly supported smooth \(u\)-test functions and using the density of their derivatives and boundedness of \(J\) gives both directions.
+
+The left branch is the normalized Volterra solution
+\[
+ u_L(x)=x-\kappa\int_0^x (x-s)V(s)u_L(s)\dd s .
+\]
+After division by \(x\), the integral kernel acting on \(u_L(s)/s\) is dominated in absolute value by \(|\kappa|sV(s)\). Successive iterations converge by the simplex bound for the iterated integrals. The solution is locally analytic in \(\kappa\), including at \(\kappa=0\), and differentiating in \(x\) gives the same local analyticity for \(u_L'\). The estimates \(u_L=x+O(x^{\alpha+3})\) and \(u'_L=1+O(x^{\alpha+2})\) hold locally uniformly in \(\kappa\), with the same orders for the \(\kappa\) derivatives of the remainders. Local continuation gives a solution on the entire half-line. The second branch \(u_L(x)\int_x^{x_0}u_L(s)^{-2}\dd s\), on a sufficiently small interval, tends to \(1\). Hence the condition at zero selects just the first branch.
+
+Apply this construction to \(\widetilde V(y)=y^{-4}V(1/y)\), whose exponent at zero is \(-4-\beta>-2\). Both derivative bounds persist by differentiation. The right branch \(u_R(x)=x\widetilde u_L(1/x)\) solves the original equation by direct differentiation. At infinity it has \(u_R=1+O(x^{\beta+2})\) and \(u'_R=O(x^{\beta+1})\), also locally uniformly with the same orders for \(\kappa\) derivatives of the remainders. The second branch \(u_R(x)\int_{x_0}^x u_R(s)^{-2}\dd s\) grows like \(x\), incompatible with the bound \(|u(x)|\le \sqrt x\|u'\|_2\) for an energy solution. The matched branch has square-integrable derivative at both ends. The threshold couplings are exactly the matches and are simple.
+
+Fix \(x_*>0\). Take the continuous arguments of \((u'_L,u_L)\) inward from zero and \((-u'_R,u_R)\) inward from infinity, with starting arguments \(0\) and \(\pi/2\), respectively. At \(\kappa=0\), their values at \(x_*\) sum to \(\arctan(x_*)+\pi/2\in(0,\pi)\). Writing a dot for \(\partial_\kappa\), the derivative in \(x\) of \(u'\dot u-u\dot u'\) is \(Vu^2\). This Wronskian tends to zero at the respective endpoint by the branch estimates. Consequently the derivative in \(\kappa\) of each inward angle at \(x_*\) is the integral of \(Vu^2\) from the appropriate end to \(x_*\), with positive integration orientation, divided by \(u'^2+u^2\) at \(x_*\). Each integral is finite and strictly positive. The angles and their lifts are continuous in \(\kappa\) by local continuous dependence and the locally uniform endpoint estimates. Their sum is a multiple of \(\pi\) exactly when the branches are proportional, including when both vanish at \(x_*\). Continuity, strict increase, and the infinite threshold sequence imply that the sum at the \(n\)-th threshold equals \(n\pi\).
+
+\section{Action coordinates and the lifted phase}
+Set \(k=\sqrt\kappa>0\), \(t(x)=\int_0^x\sqrt V\dd s\), and \(v=V^{1/4}u\). Direct differentiation gives
+\[
+ v_{tt}+(k^2-Q)v=0,\qquad
+ Q(t(x))=\frac{V''}{4V^2}-\frac{5(V')^2}{16V^3}.
+\]
+At the left end \(t\sim\sqrt{C_0}x^p/p\) with \(p=(\alpha+2)/2\), by comparison in the integral. The derivative bounds give \(Q=O(t^{-2})\) there and \(Q=O((S-t)^{-2})\) at the other end. In either inward action coordinate \(\tau=t\) or \(S-t\), use the continuous argument \(\Theta\) of \((v_\tau/k,v)\). Choose its lift in \((0,\pi)\) before the first zero. At each zero the argument crosses its multiple of \(\pi\) upwards, with derivative \(k\). The same upward crossing property holds for the physical inward angles, with derivative \(1\) in their spatial coordinate. Since \(v\) is a positive multiple of \(u\), the action and physical angles lie in the same strips between consecutive multiples of \(\pi\), and agree at a zero. At a match their action angle sum is a multiple of \(\pi\), because the common action transformation is invertible and the two inward derivatives have opposite signs. If neither branch has a zero there, the sum of the common strips contains only one interior multiple of \(\pi\). The equality also holds at a zero by the exact agreement of individual angles. Thus \(\Theta_L+\Theta_R=n\pi\) at \(\kappa_n\).
+
+We prove \(\Theta_L(t_*;k)=kt_*-\pi\nu/2+\pi/4+o(1)\), with \(t_*=t(x_*)\) and \(\nu=1/(\alpha+2)\). Put \(a=(k\sqrt{C_0})^{-1/p}\), \(s=x/a\), \(W_k(s)=k^2a^2V(as)\), and \(U_k(s)=u_L(as)/a\). On each \((0,b]\) the ratio \(W_k(s)/s^\alpha\) tends uniformly to \(1\). On compact subintervals away from zero, \(W_k'\to(s^\alpha)'\) uniformly: the second derivatives are uniformly bounded there, so difference quotients have a common Taylor error bound. Also \(\int_0^b s|W_k-s^\alpha|\dd s\to0\) by domination.
+
+The Volterra equation for \(U_k(s)/s\) has the same normalized form as the left branch equation with coefficient \(W_k\). The simplex bound gives uniform boundedness on \([0,b]\), and applying the same bound to the difference of the equations using \(\int_0^b s|W_k-s^\alpha|\dd s\to0\) gives uniform convergence to \(U(s)/s\), the branch for the power-model coefficient \(s^\alpha\). The differentiated equation \(U_k'=1-\int_0^s W_k(r)U_k(r)\dd r\) then gives uniform convergence of \(U_k'\). For all large \(k\), the normalized solution stays positive on a common initial interval, since \(|U_k(s)/s-1|\le\exp(\int_0^s rW_k(r)\dd r)-1\).
+
+The scaled action \(z=kt(as)=\int_0^s\sqrt{W_k(r)}\dd r\) converges uniformly on \([0,b]\) to \(s^p/p\) by domination, and in \(C^1\) on compact subintervals away from zero. For fixed \(R>0\) choose \(b\) with \(b^p/p>R\). Monotone inversion on compact \(z\)-intervals away from zero, together with the derivative estimates, gives uniform convergence of the phase vectors at scaled positions up to \(R\). These vectors are, up to positive factors, the \(z\) derivative and value of \(W_k^{1/4}U_k\). Their lifts converge as well: start at a fixed small positive \(z\) with both solutions positive throughout the preceding interval and continue along the compact interval, where the limiting vector is nowhere zero.
+
+By substitution the normalized power-model solution \(U\) is a positive multiple of \(\sqrt{s}J_\nu(s^p/p)\), with the normalization verified by the small-argument expansion. The transformed branch is a positive multiple of \(\sqrt z J_\nu(z)\). Write \(\Theta_B\) for its lifted phase. At the \(m\)-th positive Bessel zero \(j_{\nu,m}\) it equals \(m\pi\) by the initial strip and upward crossings. Its phase equation is
+\[
+ \Theta_B'=1-(\nu^2-1/4)z^{-2}\sin^2\Theta_B .
+\]
+Thus \(\Theta_B(z)-z\) tends to a finite limit. The indexed zero asymptotic \(j_{\nu,m}=\pi(m+\nu/2-1/4)+o(1)\) \cite[Eq.~10.21.19]{dlmf} determines that limit as \(-\pi\nu/2+\pi/4\).
+
+For the original solution in action coordinates,
+\[
+  \Theta_L'=k-\frac{Q}{k}\sin^2\Theta_L .
+\]
+From \(R/k\) to \(t_*\) the absolute deviation from free propagation is at most \(k^{-1}\int_{R/k}^{t_*}|Q|\dd t\le C/R+O(k^{-1})\). First take \(k\to\infty\) at fixed \(R\) using convergence of the lifted angles at \(z=R\), then take \(R\to\infty\) using the model limit. This proves the asserted left phase.
+
+For the right branch use the inverted potential. Inversion gives \(\widetilde V^{1/4}\widetilde u_L=v\) at inverted points and the inverted action exactly equals \(S-t\), so its lifted phase is \(k(S-t_*)-\pi\nu_R/2+\pi/4+o(1)\), where \(\nu_R=-1/(\beta+2)\). Adding the two phases along the threshold sequence, whose couplings tend to infinity, and substituting the exact sum \(n\pi\) proves the theorem.
+
+\section{An exact check and related results}
+For \(V(x)=(1+x)^{-4}\) the action is \(t=x/(1+x)\); \(S=1\) and \(Q=0\). The two selected branches become Dirichlet endpoints of the action interval, and \(\kappa_n=(n\pi)^2\), consistent with the vanishing correction for \((\alpha,\beta)=(0,-4)\). The analogous bounded-interval threshold asymptotic for a smooth potential bounded away from zero is in \cite{weyl}. Other singular results such as \cite{guliyev,kst} impose different perturbation hypotheses. In the present setting the derivative bounds allow order \(t^{-2}\) oscillations in \(Q\), and the proof uses only the displayed upper bound at each endpoint. The rapid-decay extension in Bjerg's Conjecture 5.9 is a separate question.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

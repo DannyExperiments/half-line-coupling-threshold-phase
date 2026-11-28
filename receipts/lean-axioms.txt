@@ -1,0 +1,2 @@
+'phaseStripIndex' depends on axioms: [propext, Quot.sound]
+'samePhaseStripIndex' depends on axioms: [propext, Quot.sound]
